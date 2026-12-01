@@ -151,15 +151,21 @@ namespace io.github.ykysnk.Localization.Editor
         /// </summary>
         /// <param name="localizeKey">Key whose label and <c>:tooltip</c> entry are reported.</param>
         /// <param name="callback">Receives the new label and tooltip.</param>
-        public UpdateHelper UpdateRegister(string localizeKey, UpdateHelper.Callback callback) =>
-            UpdateHelper.Register(_localizationID, localizeKey, callback);
+        /// <param name="owner">Element the callback belongs to; see <see cref="UpdateHelper.Register(string, string, UpdateHelper.Callback, VisualElement)" />.</param>
+        public UpdateHelper UpdateRegister(string localizeKey, UpdateHelper.Callback callback,
+            VisualElement? owner = null) =>
+            UpdateHelper.Register(_localizationID, localizeKey, callback, owner);
 
         /// <summary>
-        ///     Same as <see cref="UpdateRegister(string, UpdateHelper.Callback)" /> for the key derived from
+        ///     Same as <see cref="UpdateRegister(string, UpdateHelper.Callback, VisualElement)" /> for the key derived from
         ///     <paramref name="property" /> (its target type and field name).
         /// </summary>
-        public UpdateHelper UpdateRegister(SerializedProperty property, UpdateHelper.Callback callback) =>
-            UpdateHelper.Register(_localizationID, property, callback);
+        /// <param name="property">Property whose type and field name build the key.</param>
+        /// <param name="callback">Receives the new label and tooltip.</param>
+        /// <param name="owner">Element the callback belongs to.</param>
+        public UpdateHelper UpdateRegister(SerializedProperty property, UpdateHelper.Callback callback,
+            VisualElement? owner = null) =>
+            UpdateHelper.Register(_localizationID, property, callback, owner);
 
         /// <summary>Snapshot of every key and text pair of one language.</summary>
         /// <param name="language">Language id, for example <c>en-US</c>.</param>
@@ -341,7 +347,7 @@ namespace io.github.ykysnk.Localization.Editor
                         keyProperty?.SetValue(elem, label);
                         if (!elem.ClassListContains("localize-tooltip"))
                             elem.tooltip = tooltip;
-                    });
+                    }, elem);
                     elem.RegisterCallback<DetachFromPanelEvent>(_ => registration.Dispose());
                 }
             }
@@ -357,7 +363,7 @@ namespace io.github.ykysnk.Localization.Editor
             }
 
             elem.tooltip = S(tooltipKey);
-            var tooltipRegistration = UpdateRegister(tooltipKey, (_, tooltip) => elem.tooltip = tooltip);
+            var tooltipRegistration = UpdateRegister(tooltipKey, (_, tooltip) => elem.tooltip = tooltip, elem);
             elem.RegisterCallback<DetachFromPanelEvent>(_ => tooltipRegistration.Dispose());
         }
 

@@ -243,7 +243,7 @@ namespace io.github.ykysnk.Localization.Editor
             {
                 languagePopup.label = label;
                 languagePopup.tooltip = tooltip;
-            });
+            }, languagePopup);
 
             // Without this the helper stays in UpdateHelper's static list (and keeps the popup and its window alive)
             // for every inspector that was ever built.
