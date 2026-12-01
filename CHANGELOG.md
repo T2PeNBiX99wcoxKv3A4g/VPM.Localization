@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.1.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.0.5..1.1.0) - 2026-12-01
+
+### ⛰️  Features
+
+- *(editor)* Register through the package attribute and bind in one call - ([6fb513e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/6fb513e0d58308764f80f07ab869a0c8ff0fc82f))
+- *(editor)* Let a registration name the element it belongs to - ([aee8e08](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/aee8e082f79c1f41d594fb11961a9ac1631c2448))
+
+### 🐛 Bug Fixes
+
+- *(editor)* Drop localization registrations whose element is gone - ([a67a2db](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/a67a2dbfe7007df7807c57b75533b9475d673e6d))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.1.0 - ([a5abcd9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/a5abcd9c450b692054a6e7840551bb3a34346d7b))
+
+### Action
+
+- Update `CHANGELOG.md` - ([2e89ff8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/2e89ff87832ac9b881574d9c855556db3b39ad67))
+
+
 ## [1.0.5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.0.4..1.0.5) - 2026-11-27
 
 ### 📚 Documentation
