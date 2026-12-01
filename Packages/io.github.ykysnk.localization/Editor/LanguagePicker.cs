@@ -97,7 +97,7 @@ namespace io.github.ykysnk.Localization.Editor
                 {
                     popup.label = label;
                     popup.tooltip = tooltip;
-                });
+                }, this);
 
             _popup = popup;
             Add(popup);

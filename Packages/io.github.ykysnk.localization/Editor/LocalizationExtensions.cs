@@ -73,16 +73,30 @@ namespace io.github.ykysnk.Localization.Editor
         ///     Registers <paramref name="callback" /> for the key derived from <paramref name="property" />. Dispose the
         ///     handle when the element it updates goes away.
         /// </summary>
+        /// <param name="property">Property whose type and field name build the key.</param>
+        /// <param name="callback">Receives the new label and tooltip.</param>
+        /// <param name="owner">
+        ///     Element the callback belongs to. When given, the registration is dropped on its own when that element
+        ///     loses its panel, which an inspector that is rebuilt does without telling the element.
+        /// </param>
         [MethodImpl(MethodImplOptions.NoInlining)]
-        public static UpdateHelper Register(this SerializedProperty property, UpdateHelper.Callback callback) =>
-            LocalizationHelper.For(Assembly.GetCallingAssembly()).UpdateRegister(property, callback);
+        public static UpdateHelper Register(this SerializedProperty property, UpdateHelper.Callback callback,
+            VisualElement? owner = null) =>
+            LocalizationHelper.For(Assembly.GetCallingAssembly()).UpdateRegister(property, callback, owner);
 
         /// <summary>
         ///     Registers <paramref name="callback" /> for <paramref name="localizeKey" />. Dispose the handle when the
         ///     element it updates goes away.
         /// </summary>
+        /// <param name="localizeKey">Key whose label and <c>:tooltip</c> entry are reported.</param>
+        /// <param name="callback">Receives the new label and tooltip.</param>
+        /// <param name="owner">
+        ///     Element the callback belongs to. When given, the registration is dropped on its own when that element
+        ///     loses its panel, which an inspector that is rebuilt does without telling the element.
+        /// </param>
         [MethodImpl(MethodImplOptions.NoInlining)]
-        public static UpdateHelper Register(this string localizeKey, UpdateHelper.Callback callback) =>
-            LocalizationHelper.For(Assembly.GetCallingAssembly()).UpdateRegister(localizeKey, callback);
+        public static UpdateHelper Register(this string localizeKey, UpdateHelper.Callback callback,
+            VisualElement? owner = null) =>
+            LocalizationHelper.For(Assembly.GetCallingAssembly()).UpdateRegister(localizeKey, callback, owner);
     }
 }
