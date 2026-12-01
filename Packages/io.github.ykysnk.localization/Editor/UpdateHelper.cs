@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using UnityEditor;
 using UnityEngine.UIElements;
@@ -104,6 +106,62 @@ namespace io.github.ykysnk.Localization.Editor
 
         /// <summary>Whether <see cref="Dispose" /> already removed this registration.</summary>
         internal bool IsDisposed => _disposed;
+
+        /// <summary>
+        ///     Registers a callback for a key of the localization the calling assembly declares with
+        ///     <see cref="LocalizationPackageAttribute" />, so callers do not have to carry a helper around.
+        /// </summary>
+        /// <param name="localizeKey">Key whose label and <c>:tooltip</c> entry are reported.</param>
+        /// <param name="callback">Invoked with the label and tooltip whenever the data or language changes.</param>
+        /// <param name="owner">Element the callback belongs to; see <see cref="Register(string, string, Callback, VisualElement)" />.</param>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static UpdateHelper Register(string localizeKey, Callback callback, VisualElement? owner = null) =>
+            LocalizationHelper.For(Assembly.GetCallingAssembly()).UpdateRegister(localizeKey, callback, owner);
+
+        /// <summary>
+        ///     Same as <see cref="Register(string, Callback, VisualElement)" /> for the key derived from
+        ///     <paramref name="property" />, resolved through the localization its target type's assembly declares.
+        /// </summary>
+        /// <param name="property">Property whose type and field name build the key.</param>
+        /// <param name="callback">Invoked with the label and tooltip whenever the data or language changes.</param>
+        /// <param name="owner">Element the callback belongs to.</param>
+        public static UpdateHelper Register(SerializedProperty property, Callback callback,
+            VisualElement? owner = null) =>
+            LocalizationHelper.For(property.serializedObject.targetObject.GetType())
+                .UpdateRegister(property, callback, owner);
+
+        /// <summary>
+        ///     Registers the callback and applies it right away, so the element shows the current text without the
+        ///     caller reading it once more. The localization comes from the calling assembly, as in
+        ///     <see cref="Register(string, Callback, VisualElement)" />.
+        /// </summary>
+        /// <param name="localizeKey">Key whose label and <c>:tooltip</c> entry are reported.</param>
+        /// <param name="callback">Invoked with the label and tooltip now and whenever they change.</param>
+        /// <param name="owner">Element the callback belongs to.</param>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static UpdateHelper Bind(string localizeKey, Callback callback, VisualElement? owner = null)
+        {
+            var helper = LocalizationHelper.For(Assembly.GetCallingAssembly())
+                .UpdateRegister(localizeKey, callback, owner);
+            helper.Refresh();
+            return helper;
+        }
+
+        /// <summary>
+        ///     Same as <see cref="Bind(string, Callback, VisualElement)" /> for the key derived from
+        ///     <paramref name="property" />.
+        /// </summary>
+        /// <param name="property">Property whose type and field name build the key.</param>
+        /// <param name="callback">Invoked with the label and tooltip now and whenever they change.</param>
+        /// <param name="owner">Element the callback belongs to.</param>
+        public static UpdateHelper Bind(SerializedProperty property, Callback callback,
+            VisualElement? owner = null)
+        {
+            var helper = LocalizationHelper.For(property.serializedObject.targetObject.GetType())
+                .UpdateRegister(property, callback, owner);
+            helper.Refresh();
+            return helper;
+        }
 
         private static void Track(UpdateHelper helper, VisualElement owner)
         {
