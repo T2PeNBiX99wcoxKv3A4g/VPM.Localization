@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.2.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.1.0..1.2.0) - 2026-12-20
+
+### ⛰️  Features
+
+- *(editor)* Add auto language option and shared common fallback - ([04f26b3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/04f26b3f753bc245a471d50d02f3a38077e0b287))
+- *(localization)* Add common UI translations to .common - ([8fdb433](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/8fdb43351b248f96d9afee9bf3445af833609220))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.2.0 - ([ac21961](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/ac2196136d7245ef436baa2f22347015734e89cc))
+- Update Unity MCP package to 2.1.1 - ([cdceecb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/cdceecbdccc7928f653ca80e632e817e2c4385f4))
+- Update Unity MCP package to 2.1.0 - ([559ffaf](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/559ffaf84e8d88963355de276c2dec280ace02b9))
+- Refresh VPM locked dependency versions - ([5747197](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/5747197575851a21a5fc4b9be661fce19f9bc3e2))
+
+### Action
+
+- Update `CHANGELOG.md` - ([902cb3c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/902cb3c454b07b995abeccf99cfde4abec141624))
+
+
 ## [1.1.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.0.5..1.1.0) - 2026-12-01
 
 ### ⛰️  Features
