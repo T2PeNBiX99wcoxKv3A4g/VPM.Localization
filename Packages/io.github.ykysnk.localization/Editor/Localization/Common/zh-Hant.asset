@@ -25,5 +25,320 @@ MonoBehaviour:
     tooltip: "\u6839\u64DA\u7CFB\u7D71\u8A9E\u8A00\u81EA\u52D5\u9078\u64C7\u3002"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.common.ok
+    translate: "\u78BA\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.cancel
+    translate: "\u53D6\u6D88"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.apply
+    translate: "\u5957\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.confirm
+    translate: "\u78BA\u8A8D"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.save
+    translate: "\u5132\u5B58"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.close
+    translate: "\u95DC\u9589"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.reset
+    translate: "\u91CD\u8A2D"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.refresh
+    translate: "\u91CD\u65B0\u6574\u7406"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.revert
+    translate: "\u9084\u539F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.edit
+    translate: "\u7DE8\u8F2F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.add
+    translate: "\u65B0\u589E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.remove
+    translate: "\u79FB\u9664"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.delete
+    translate: "\u522A\u9664"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.copy
+    translate: "\u8907\u88FD"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.paste
+    translate: "\u8CBC\u4E0A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.duplicate
+    translate: "\u5EFA\u7ACB\u526F\u672C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.clear
+    translate: "\u6E05\u9664"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.search
+    translate: "\u641C\u5C0B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.select
+    translate: "\u9078\u64C7"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.browse
+    translate: "\u700F\u89BD"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.open
+    translate: "\u958B\u555F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.import
+    translate: "\u532F\u5165"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.export
+    translate: "\u532F\u51FA"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.yes
+    translate: "\u662F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.no
+    translate: "\u5426"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.enable
+    translate: "\u555F\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.disable
+    translate: "\u505C\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.enabled
+    translate: "\u5DF2\u555F\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.disabled
+    translate: "\u5DF2\u505C\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.rename
+    translate: "\u91CD\u65B0\u547D\u540D"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.show
+    translate: "\u986F\u793A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.hide
+    translate: "\u96B1\u85CF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.name
+    translate: "\u540D\u7A31"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.description
+    translate: "\u63CF\u8FF0"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.version
+    translate: "\u7248\u672C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.author
+    translate: "\u4F5C\u8005"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.path
+    translate: "\u8DEF\u5F91"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.type
+    translate: "\u985E\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.value
+    translate: "\u503C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.default
+    translate: "\u9810\u8A2D"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.none
+    translate: "\u7121"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.all
+    translate: "\u5168\u90E8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.custom
+    translate: "\u81EA\u8A02"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.auto
+    translate: "\u81EA\u52D5"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.settings
+    translate: "\u8A2D\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.options
+    translate: "\u9078\u9805"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.general
+    translate: "\u4E00\u822C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.advanced
+    translate: "\u9032\u968E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.help
+    translate: "\u8AAA\u660E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.info
+    translate: "\u8CC7\u8A0A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.warning
+    translate: "\u8B66\u544A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.error
+    translate: "\u932F\u8AA4"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.success
+    translate: "\u6210\u529F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.failed
+    translate: "\u5931\u6557"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.unknown
+    translate: "\u672A\u77E5"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.loading
+    translate: "\u8F09\u5165\u4E2D..."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.saving
+    translate: "\u5132\u5B58\u4E2D..."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.unsaved_changes
+    translate: "\u672A\u5132\u5B58\u7684\u8B8A\u66F4"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.are_you_sure
+    translate: "\u78BA\u5B9A\u55CE\uFF1F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.cannot_be_undone
+    translate: "\u6B64\u64CD\u4F5C\u7121\u6CD5\u5FA9\u539F\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.no_items
+    translate: "\u6C92\u6709\u9805\u76EE"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.copied
+    translate: "\u5DF2\u8907\u88FD"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.common.completed
+    translate: "\u5DF2\u5B8C\u6210"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 32e1ec3d2b054a94b5d0f5b08081024c, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 283dcd1044434c22b36d05f37f38677b, type: 3}

@@ -18,3 +18,192 @@ msgstr "Auto"
 msgid "label.language_auto:tooltip"
 msgstr "Select the language automatically from the system language."
 
+msgid "label.common.ok"
+msgstr "OK"
+
+msgid "label.common.cancel"
+msgstr "Cancel"
+
+msgid "label.common.apply"
+msgstr "Apply"
+
+msgid "label.common.confirm"
+msgstr "Confirm"
+
+msgid "label.common.save"
+msgstr "Save"
+
+msgid "label.common.close"
+msgstr "Close"
+
+msgid "label.common.reset"
+msgstr "Reset"
+
+msgid "label.common.refresh"
+msgstr "Refresh"
+
+msgid "label.common.revert"
+msgstr "Revert"
+
+msgid "label.common.edit"
+msgstr "Edit"
+
+msgid "label.common.add"
+msgstr "Add"
+
+msgid "label.common.remove"
+msgstr "Remove"
+
+msgid "label.common.delete"
+msgstr "Delete"
+
+msgid "label.common.copy"
+msgstr "Copy"
+
+msgid "label.common.paste"
+msgstr "Paste"
+
+msgid "label.common.duplicate"
+msgstr "Duplicate"
+
+msgid "label.common.clear"
+msgstr "Clear"
+
+msgid "label.common.search"
+msgstr "Search"
+
+msgid "label.common.select"
+msgstr "Select"
+
+msgid "label.common.browse"
+msgstr "Browse"
+
+msgid "label.common.open"
+msgstr "Open"
+
+msgid "label.common.import"
+msgstr "Import"
+
+msgid "label.common.export"
+msgstr "Export"
+
+msgid "label.common.yes"
+msgstr "Yes"
+
+msgid "label.common.no"
+msgstr "No"
+
+msgid "label.common.enable"
+msgstr "Enable"
+
+msgid "label.common.disable"
+msgstr "Disable"
+
+msgid "label.common.enabled"
+msgstr "Enabled"
+
+msgid "label.common.disabled"
+msgstr "Disabled"
+
+msgid "label.common.rename"
+msgstr "Rename"
+
+msgid "label.common.show"
+msgstr "Show"
+
+msgid "label.common.hide"
+msgstr "Hide"
+
+msgid "label.common.name"
+msgstr "Name"
+
+msgid "label.common.description"
+msgstr "Description"
+
+msgid "label.common.version"
+msgstr "Version"
+
+msgid "label.common.author"
+msgstr "Author"
+
+msgid "label.common.path"
+msgstr "Path"
+
+msgid "label.common.type"
+msgstr "Type"
+
+msgid "label.common.value"
+msgstr "Value"
+
+msgid "label.common.default"
+msgstr "Default"
+
+msgid "label.common.none"
+msgstr "None"
+
+msgid "label.common.all"
+msgstr "All"
+
+msgid "label.common.custom"
+msgstr "Custom"
+
+msgid "label.common.auto"
+msgstr "Auto"
+
+msgid "label.common.settings"
+msgstr "Settings"
+
+msgid "label.common.options"
+msgstr "Options"
+
+msgid "label.common.general"
+msgstr "General"
+
+msgid "label.common.advanced"
+msgstr "Advanced"
+
+msgid "label.common.help"
+msgstr "Help"
+
+msgid "label.common.info"
+msgstr "Info"
+
+msgid "label.common.warning"
+msgstr "Warning"
+
+msgid "label.common.error"
+msgstr "Error"
+
+msgid "label.common.success"
+msgstr "Success"
+
+msgid "label.common.failed"
+msgstr "Failed"
+
+msgid "label.common.unknown"
+msgstr "Unknown"
+
+msgid "label.common.loading"
+msgstr "Loading..."
+
+msgid "label.common.saving"
+msgstr "Saving..."
+
+msgid "label.common.unsaved_changes"
+msgstr "Unsaved changes"
+
+msgid "label.common.are_you_sure"
+msgstr "Are you sure?"
+
+msgid "label.common.cannot_be_undone"
+msgstr "This action cannot be undone."
+
+msgid "label.common.no_items"
+msgstr "No items"
+
+msgid "label.common.copied"
+msgstr "Copied"
+
+msgid "label.common.completed"
+msgstr "Completed"
+

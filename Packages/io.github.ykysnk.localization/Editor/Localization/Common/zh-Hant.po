@@ -18,3 +18,192 @@ msgstr "自動"
 msgid "label.language_auto:tooltip"
 msgstr "根據系統語言自動選擇。"
 
+msgid "label.common.ok"
+msgstr "確定"
+
+msgid "label.common.cancel"
+msgstr "取消"
+
+msgid "label.common.apply"
+msgstr "套用"
+
+msgid "label.common.confirm"
+msgstr "確認"
+
+msgid "label.common.save"
+msgstr "儲存"
+
+msgid "label.common.close"
+msgstr "關閉"
+
+msgid "label.common.reset"
+msgstr "重設"
+
+msgid "label.common.refresh"
+msgstr "重新整理"
+
+msgid "label.common.revert"
+msgstr "還原"
+
+msgid "label.common.edit"
+msgstr "編輯"
+
+msgid "label.common.add"
+msgstr "新增"
+
+msgid "label.common.remove"
+msgstr "移除"
+
+msgid "label.common.delete"
+msgstr "刪除"
+
+msgid "label.common.copy"
+msgstr "複製"
+
+msgid "label.common.paste"
+msgstr "貼上"
+
+msgid "label.common.duplicate"
+msgstr "建立副本"
+
+msgid "label.common.clear"
+msgstr "清除"
+
+msgid "label.common.search"
+msgstr "搜尋"
+
+msgid "label.common.select"
+msgstr "選擇"
+
+msgid "label.common.browse"
+msgstr "瀏覽"
+
+msgid "label.common.open"
+msgstr "開啟"
+
+msgid "label.common.import"
+msgstr "匯入"
+
+msgid "label.common.export"
+msgstr "匯出"
+
+msgid "label.common.yes"
+msgstr "是"
+
+msgid "label.common.no"
+msgstr "否"
+
+msgid "label.common.enable"
+msgstr "啟用"
+
+msgid "label.common.disable"
+msgstr "停用"
+
+msgid "label.common.enabled"
+msgstr "已啟用"
+
+msgid "label.common.disabled"
+msgstr "已停用"
+
+msgid "label.common.rename"
+msgstr "重新命名"
+
+msgid "label.common.show"
+msgstr "顯示"
+
+msgid "label.common.hide"
+msgstr "隱藏"
+
+msgid "label.common.name"
+msgstr "名稱"
+
+msgid "label.common.description"
+msgstr "描述"
+
+msgid "label.common.version"
+msgstr "版本"
+
+msgid "label.common.author"
+msgstr "作者"
+
+msgid "label.common.path"
+msgstr "路徑"
+
+msgid "label.common.type"
+msgstr "類型"
+
+msgid "label.common.value"
+msgstr "值"
+
+msgid "label.common.default"
+msgstr "預設"
+
+msgid "label.common.none"
+msgstr "無"
+
+msgid "label.common.all"
+msgstr "全部"
+
+msgid "label.common.custom"
+msgstr "自訂"
+
+msgid "label.common.auto"
+msgstr "自動"
+
+msgid "label.common.settings"
+msgstr "設定"
+
+msgid "label.common.options"
+msgstr "選項"
+
+msgid "label.common.general"
+msgstr "一般"
+
+msgid "label.common.advanced"
+msgstr "進階"
+
+msgid "label.common.help"
+msgstr "說明"
+
+msgid "label.common.info"
+msgstr "資訊"
+
+msgid "label.common.warning"
+msgstr "警告"
+
+msgid "label.common.error"
+msgstr "錯誤"
+
+msgid "label.common.success"
+msgstr "成功"
+
+msgid "label.common.failed"
+msgstr "失敗"
+
+msgid "label.common.unknown"
+msgstr "未知"
+
+msgid "label.common.loading"
+msgstr "載入中..."
+
+msgid "label.common.saving"
+msgstr "儲存中..."
+
+msgid "label.common.unsaved_changes"
+msgstr "未儲存的變更"
+
+msgid "label.common.are_you_sure"
+msgstr "確定嗎？"
+
+msgid "label.common.cannot_be_undone"
+msgstr "此操作無法復原。"
+
+msgid "label.common.no_items"
+msgstr "沒有項目"
+
+msgid "label.common.copied"
+msgstr "已複製"
+
+msgid "label.common.completed"
+msgstr "已完成"
+

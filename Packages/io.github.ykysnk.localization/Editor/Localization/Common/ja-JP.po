@@ -18,3 +18,192 @@ msgstr "自動"
 msgid "label.language_auto:tooltip"
 msgstr "システムの言語に合わせて自動的に選択します。"
 
+msgid "label.common.ok"
+msgstr "OK"
+
+msgid "label.common.cancel"
+msgstr "キャンセル"
+
+msgid "label.common.apply"
+msgstr "適用"
+
+msgid "label.common.confirm"
+msgstr "確認"
+
+msgid "label.common.save"
+msgstr "保存"
+
+msgid "label.common.close"
+msgstr "閉じる"
+
+msgid "label.common.reset"
+msgstr "リセット"
+
+msgid "label.common.refresh"
+msgstr "更新"
+
+msgid "label.common.revert"
+msgstr "元に戻す"
+
+msgid "label.common.edit"
+msgstr "編集"
+
+msgid "label.common.add"
+msgstr "追加"
+
+msgid "label.common.remove"
+msgstr "削除"
+
+msgid "label.common.delete"
+msgstr "削除"
+
+msgid "label.common.copy"
+msgstr "コピー"
+
+msgid "label.common.paste"
+msgstr "ペースト"
+
+msgid "label.common.duplicate"
+msgstr "複製"
+
+msgid "label.common.clear"
+msgstr "クリア"
+
+msgid "label.common.search"
+msgstr "検索"
+
+msgid "label.common.select"
+msgstr "選択"
+
+msgid "label.common.browse"
+msgstr "参照"
+
+msgid "label.common.open"
+msgstr "開く"
+
+msgid "label.common.import"
+msgstr "インポート"
+
+msgid "label.common.export"
+msgstr "エクスポート"
+
+msgid "label.common.yes"
+msgstr "はい"
+
+msgid "label.common.no"
+msgstr "いいえ"
+
+msgid "label.common.enable"
+msgstr "有効にする"
+
+msgid "label.common.disable"
+msgstr "無効にする"
+
+msgid "label.common.enabled"
+msgstr "有効"
+
+msgid "label.common.disabled"
+msgstr "無効"
+
+msgid "label.common.rename"
+msgstr "名前を変更"
+
+msgid "label.common.show"
+msgstr "表示"
+
+msgid "label.common.hide"
+msgstr "非表示"
+
+msgid "label.common.name"
+msgstr "名前"
+
+msgid "label.common.description"
+msgstr "説明"
+
+msgid "label.common.version"
+msgstr "バージョン"
+
+msgid "label.common.author"
+msgstr "作成者"
+
+msgid "label.common.path"
+msgstr "パス"
+
+msgid "label.common.type"
+msgstr "種類"
+
+msgid "label.common.value"
+msgstr "値"
+
+msgid "label.common.default"
+msgstr "既定"
+
+msgid "label.common.none"
+msgstr "なし"
+
+msgid "label.common.all"
+msgstr "すべて"
+
+msgid "label.common.custom"
+msgstr "カスタム"
+
+msgid "label.common.auto"
+msgstr "自動"
+
+msgid "label.common.settings"
+msgstr "設定"
+
+msgid "label.common.options"
+msgstr "オプション"
+
+msgid "label.common.general"
+msgstr "一般"
+
+msgid "label.common.advanced"
+msgstr "詳細設定"
+
+msgid "label.common.help"
+msgstr "ヘルプ"
+
+msgid "label.common.info"
+msgstr "情報"
+
+msgid "label.common.warning"
+msgstr "警告"
+
+msgid "label.common.error"
+msgstr "エラー"
+
+msgid "label.common.success"
+msgstr "成功"
+
+msgid "label.common.failed"
+msgstr "失敗"
+
+msgid "label.common.unknown"
+msgstr "不明"
+
+msgid "label.common.loading"
+msgstr "読み込み中..."
+
+msgid "label.common.saving"
+msgstr "保存中..."
+
+msgid "label.common.unsaved_changes"
+msgstr "未保存の変更"
+
+msgid "label.common.are_you_sure"
+msgstr "よろしいですか？"
+
+msgid "label.common.cannot_be_undone"
+msgstr "この操作は取り消せません。"
+
+msgid "label.common.no_items"
+msgstr "項目なし"
+
+msgid "label.common.copied"
+msgstr "コピーしました"
+
+msgid "label.common.completed"
+msgstr "完了"
+

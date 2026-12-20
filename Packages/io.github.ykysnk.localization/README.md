@@ -49,7 +49,9 @@ label.text = "label.my_window.title".S();
 A missing entry never throws: the lookup walks the selected language, then `en-US`, then `defaultValue`, and
 finally falls back to the key itself. Between the package's own `en-US` and `defaultValue`, it also checks the
 shared `<localization id>.common` group (same selected language, then `en-US`), so shared keys can live in one
-place and still be overridden per package. Keys that start with `unity:` are handed to `L10n.Tr`, so Unity
+place and still be overridden per package. The bundled `io.github.ykysnk.localization.common` assets also carry
+common UI labels and messages under `label.common.*` (OK, Cancel, Apply, Save, Copy, Paste, Loading..., and more),
+so packages can use them as shared defaults. Keys that start with `unity:` are handed to `L10n.Tr`, so Unity
 translates its own strings into the editor language.
 
 The language picker starts with **Auto** (`label.language_auto`), which is also the default when no language has
