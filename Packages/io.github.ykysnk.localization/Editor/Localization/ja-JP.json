@@ -1,6 +1,8 @@
 {
   "label.language": "言語",
   "label.language:tooltip": "エディターの表示言語を変更します。",
+  "label.language_auto": "自動",
+  "label.language_auto:tooltip": "システムの言語に合わせて自動的に選択します。",
   "label.test.text": "テキスト",
   "label.test.text:tooltip": "テキストのサンプルです。",
   "label.basic_localization.localization_id": "ローカライゼーションID",

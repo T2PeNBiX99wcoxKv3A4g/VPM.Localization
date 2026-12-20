@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-Hant\n"
+
+msgid "label.language"
+msgstr "語言"
+
+msgid "label.language:tooltip"
+msgstr "變更編輯器的顯示語言。"
+
+msgid "label.language_auto"
+msgstr "自動"
+
+msgid "label.language_auto:tooltip"
+msgstr "根據系統語言自動選擇。"
+

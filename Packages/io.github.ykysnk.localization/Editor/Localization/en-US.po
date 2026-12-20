@@ -12,6 +12,12 @@ msgstr "Language"
 msgid "label.language:tooltip"
 msgstr "Change your target language in the editor."
 
+msgid "label.language_auto"
+msgstr "Auto"
+
+msgid "label.language_auto:tooltip"
+msgstr "Select the language automatically from the system language."
+
 msgid "label.test.text"
 msgstr "Text"
 

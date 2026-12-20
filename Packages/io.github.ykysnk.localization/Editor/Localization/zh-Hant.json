@@ -1,6 +1,8 @@
 {
   "label.language": "語言",
   "label.language:tooltip": "變更編輯器的顯示語言。",
+  "label.language_auto": "自動",
+  "label.language_auto:tooltip": "根據系統語言自動選擇。",
   "label.test.text": "文字",
   "label.test.text:tooltip": "範例文字。",
   "label.basic_localization.localization_id": "本地化 ID",

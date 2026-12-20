@@ -35,6 +35,13 @@ namespace io.github.ykysnk.Localization
                 translate = "Language",
                 tooltip = "Change your target language in the editor.",
                 useTooltip = true
+            },
+            new()
+            {
+                key = "label.language_auto",
+                translate = "Auto",
+                tooltip = "Select the language automatically from the system language.",
+                useTooltip = true
             }
         };
 

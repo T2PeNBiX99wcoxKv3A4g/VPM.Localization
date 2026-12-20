@@ -51,14 +51,24 @@ namespace io.github.ykysnk.Localization.Editor
         public LocalizationHelper(string localizationID) => _localizationID = localizationID;
 
         /// <summary>
-        ///     Language id that is selected now, for example <c>ja-JP</c>. Setting it switches the language and updates
-        ///     every element that was localized through <see cref="UILocalize" /> or <see cref="UpdateRegister" />.
+        ///     Stored language id, for example <c>ja-JP</c>, or <see cref="AutoLanguage" /> when the system language is
+        ///     followed. Setting it switches the language and updates every element that was localized through
+        ///     <see cref="UILocalize" /> or <see cref="UpdateRegister" />.
         /// </summary>
         public string SelectedLanguage
         {
             get => GlobalLocalization.GetSelectedLanguage(_localizationID);
             set => GlobalLocalization.SetSelectedLanguage(_localizationID, value);
         }
+
+        /// <summary>Stored language value that selects the language from the system environment.</summary>
+        public const string AutoLanguage = GlobalLocalization.AutoLanguage;
+
+        /// <summary>Whether <see cref="SelectedLanguage" /> is <see cref="AutoLanguage" />.</summary>
+        public bool IsAuto => SelectedLanguage == AutoLanguage;
+
+        /// <summary>Language id actually used for lookups, resolving <see cref="AutoLanguage" /> from the system.</summary>
+        public string EffectiveLanguage => GlobalLocalization.GetEffectiveLanguage(_localizationID);
 
         /// <summary>Language ids of this localization in display order. Empty until the assets are loaded.</summary>
         public IReadOnlyList<string> Languages => GlobalLocalization.GetLanguageIds(_localizationID);
@@ -100,7 +110,8 @@ namespace io.github.ykysnk.Localization.Editor
 
         /// <summary>
         ///     Switches the language of this localization and updates every element that was localized through
-        ///     <see cref="UILocalize" /> or <see cref="UpdateRegister" />.
+        ///     <see cref="UILocalize" /> or <see cref="UpdateRegister" />. Pass <see cref="AutoLanguage" /> to follow
+        ///     the system language.
         /// </summary>
         public void SetLanguage(string language) => SelectedLanguage = language;
 

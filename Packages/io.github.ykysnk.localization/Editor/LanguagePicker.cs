@@ -19,6 +19,7 @@ namespace io.github.ykysnk.Localization.Editor
     public class LanguagePicker : VisualElement
     {
         private readonly string _localizationID;
+        private UpdateHelper? _autoLabelRegistration;
         private UpdateHelper? _labelRegistration;
         private string[] _languageIds = Array.Empty<string>();
         private PopupField<int>? _popup;
@@ -47,6 +48,8 @@ namespace io.github.ykysnk.Localization.Editor
                 GlobalLocalization.OnLocalizationChanged -= OnLanguageChanged;
                 _labelRegistration?.Dispose();
                 _labelRegistration = null;
+                _autoLabelRegistration?.Dispose();
+                _autoLabelRegistration = null;
             });
         }
 
@@ -69,27 +72,39 @@ namespace io.github.ykysnk.Localization.Editor
             _languageIds = ids;
             _labelRegistration?.Dispose();
             _labelRegistration = null;
+            _autoLabelRegistration?.Dispose();
+            _autoLabelRegistration = null;
             Clear();
 
-            var selectedIndex = Array.IndexOf(ids, GlobalLocalization.GetSelectedLanguage(_localizationID));
-            if (selectedIndex < 0)
+            var stored = GlobalLocalization.GetSelectedLanguage(_localizationID);
+            var selectedIndex = stored == GlobalLocalization.AutoLanguage
+                ? 0
+                : Array.IndexOf(ids, stored) + 1;
+            if (stored != GlobalLocalization.AutoLanguage && selectedIndex == 0)
             {
-                // The pref points at a language that was renamed or removed; fall back to the first one.
+                // The pref points at a language that was renamed or removed; fall back to auto.
                 selectedIndex = 0;
-                GlobalLocalization.SetSelectedLanguage(_localizationID, ids[0]);
+                GlobalLocalization.SetSelectedLanguage(_localizationID, GlobalLocalization.AutoLanguage);
             }
 
-            var choices = Enumerable.Range(0, ids.Length).ToList();
+            // Index 0 is the auto option; the languages follow in display order.
+            var choices = Enumerable.Range(0, ids.Length + 1).ToList();
+
+            string NameAt(int index) => index == 0
+                ? Text(GlobalLocalization.LanguageAutoLabelKey)
+                : names[index - 1];
+
             var popup = new PopupField<int>(Text(GlobalLocalization.LanguageLabelKey), choices, selectedIndex,
-                index => names[index], index => names[index])
+                NameAt, NameAt)
             {
                 tooltip = Text(GlobalLocalization.LanguageLabelKey + GlobalLocalization.TooltipExt)
             };
 
             popup.RegisterValueChangedCallback(evt =>
             {
-                if (evt.newValue < 0 || evt.newValue >= _languageIds.Length) return;
-                GlobalLocalization.SetSelectedLanguage(_localizationID, _languageIds[evt.newValue]);
+                if (evt.newValue < 0 || evt.newValue > _languageIds.Length) return;
+                GlobalLocalization.SetSelectedLanguage(_localizationID,
+                    evt.newValue == 0 ? GlobalLocalization.AutoLanguage : _languageIds[evt.newValue - 1]);
             });
 
             _labelRegistration = UpdateHelper.Register(_localizationID, GlobalLocalization.LanguageLabelKey,
@@ -99,6 +114,9 @@ namespace io.github.ykysnk.Localization.Editor
                     popup.tooltip = tooltip;
                 }, this);
 
+            _autoLabelRegistration = UpdateHelper.Register(_localizationID, GlobalLocalization.LanguageAutoLabelKey,
+                (_, _) => RefreshSelection(), this);
+
             _popup = popup;
             Add(popup);
         }
@@ -106,10 +124,22 @@ namespace io.github.ykysnk.Localization.Editor
         /// <summary>Keeps the control in sync when the language is switched from somewhere else.</summary>
         private void OnLanguageChanged(string localizationID, string language)
         {
-            if (localizationID != _localizationID || _popup == null) return;
+            if (localizationID != _localizationID) return;
+            RefreshSelection();
+        }
 
-            var index = Array.IndexOf(_languageIds, language);
-            if (index >= 0) _popup.SetValueWithoutNotify(index);
+        /// <summary>
+        ///     Points the popup at the stored selection and rewrites its displayed text, so the auto entry also follows
+        ///     a language or asset change.
+        /// </summary>
+        private void RefreshSelection()
+        {
+            if (_popup == null) return;
+
+            var stored = GlobalLocalization.GetSelectedLanguage(_localizationID);
+            var index = stored == GlobalLocalization.AutoLanguage ? 0 : Array.IndexOf(_languageIds, stored) + 1;
+            if (index < 0) index = 0;
+            _popup.SetValueWithoutNotify(index);
         }
 
         private string Text(string key) => GlobalLocalization.S(_localizationID, key);

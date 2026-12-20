@@ -46,9 +46,16 @@ rootVisualElement.Add(tree);
 label.text = "label.my_window.title".S();
 ```
 
-A missing entry never throws: the lookup walks the selected language, then `en-US`, then the default value, and
-finally falls back to the key itself. Keys that start with `unity:` are handed to `L10n.Tr`, so Unity translates its
-own strings into the editor language.
+A missing entry never throws: the lookup walks the selected language, then `en-US`, then `defaultValue`, and
+finally falls back to the key itself. Between the package's own `en-US` and `defaultValue`, it also checks the
+shared `<localization id>.common` group (same selected language, then `en-US`), so shared keys can live in one
+place and still be overridden per package. Keys that start with `unity:` are handed to `L10n.Tr`, so Unity
+translates its own strings into the editor language.
+
+The language picker starts with **Auto** (`label.language_auto`), which is also the default when no language has
+been saved: it matches the system UI language and script/region against the available assets and falls back to
+`en-US` (or the first language). `LocalizationHelper.SelectedLanguage` stores `LocalizationHelper.AutoLanguage`
+(`"auto"`) for it, while `EffectiveLanguage` returns the resolved language id.
 
 ## What is in the package
 

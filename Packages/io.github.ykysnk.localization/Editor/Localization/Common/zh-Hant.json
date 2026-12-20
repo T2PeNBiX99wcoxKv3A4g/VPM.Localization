@@ -1,0 +1,6 @@
+{
+  "label.language": "語言",
+  "label.language:tooltip": "變更編輯器的顯示語言。",
+  "label.language_auto": "自動",
+  "label.language_auto:tooltip": "根據系統語言自動選擇。"
+}

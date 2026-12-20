@@ -12,6 +12,12 @@ msgstr "言語"
 msgid "label.language:tooltip"
 msgstr "エディターの表示言語を変更します。"
 
+msgid "label.language_auto"
+msgstr "自動"
+
+msgid "label.language_auto:tooltip"
+msgstr "システムの言語に合わせて自動的に選択します。"
+
 msgid "label.test.text"
 msgstr "テキスト"
 

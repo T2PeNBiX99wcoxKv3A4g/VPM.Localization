@@ -1,6 +1,8 @@
 {
   "label.language": "语言",
   "label.language:tooltip": "更改编辑器的显示语言。",
+  "label.language_auto": "自动",
+  "label.language_auto:tooltip": "根据系统语言自动选择。",
   "label.test.text": "文本",
   "label.test.text:tooltip": "示例文本。",
   "label.basic_localization.localization_id": "本地化 ID",

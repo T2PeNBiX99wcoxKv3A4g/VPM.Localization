@@ -20,6 +20,11 @@ MonoBehaviour:
     tooltip: Change your target language in the editor.
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.language_auto
+    translate: Auto
+    tooltip: Select the language automatically from the system language.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.test.text
     translate: Text
     tooltip: A sample text.
