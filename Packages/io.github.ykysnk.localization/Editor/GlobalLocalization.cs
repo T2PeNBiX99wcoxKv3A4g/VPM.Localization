@@ -31,8 +31,8 @@ namespace io.github.ykysnk.Localization.Editor
         /// <summary>Stored language value that follows the system language and falls back to <see cref="DefaultLangKey" />.</summary>
         internal const string AutoLanguage = "auto";
 
-        /// <summary>Appended to a localization id for the shared translations a package can fall back to.</summary>
-        internal const string CommonSuffix = ".common";
+        /// <summary>Localization id of the shared UI translations bundled with this package.</summary>
+        internal const string CommonLocalizationID = "io.github.ykysnk.localization.common";
 
         /// <summary>Prefix that marks a key as a Unity editor string, translated through <c>L10n.Tr</c>.</summary>
         internal const string UnityPrefix = "unity:";
@@ -65,10 +65,13 @@ namespace io.github.ykysnk.Localization.Editor
         /// <summary>Raised when the selected language of one localization changes.</summary>
         public static event LocalizationChanged? OnLocalizationChanged;
 
-        internal static string GetSelectedLanguage(string localizationID) =>
-            !LanguageDictionary.ContainsKey(localizationID)
+        internal static string GetSelectedLanguage(string localizationID)
+        {
+            EnsureLoaded();
+            return !LanguageDictionary.ContainsKey(localizationID)
                 ? throw new ArgumentException($"Localization ID {localizationID} not found!", nameof(localizationID))
                 : EditorPrefs.GetString($"{localizationID}_Language", AutoLanguage);
+        }
 
         /// <summary>
         ///     Language id that is actually used for lookups. <see cref="AutoLanguage" /> follows the system language
@@ -240,13 +243,17 @@ namespace io.github.ykysnk.Localization.Editor
 
         internal static string S(string localizationID, string? key, string? defaultValue = null)
         {
+            EnsureLoaded();
             var theKey = key ?? Null;
+            var effectiveLanguage = LanguageDictionary.ContainsKey(localizationID)
+                ? GetEffectiveLanguage(localizationID)
+                : DefaultLangKey;
 
-            if (TryGetTranslation(localizationID, theKey, out var translation))
+            if (TryGetTranslation(localizationID, theKey, out var translation, effectiveLanguage))
                 return translation!;
 
-            var commonID = GetCommonLocalizationID(localizationID);
-            if (commonID != null && TryGetTranslation(commonID, theKey, out translation))
+            if (!string.Equals(localizationID, CommonLocalizationID, StringComparison.Ordinal) &&
+                TryGetTranslation(CommonLocalizationID, theKey, out translation, effectiveLanguage))
                 return translation!;
 
             return defaultValue ?? theKey;
@@ -254,37 +261,34 @@ namespace io.github.ykysnk.Localization.Editor
 
         internal static bool S(string localizationID, string? key, out string? localizationString)
         {
+            EnsureLoaded();
             var theKey = key ?? Null;
+            var effectiveLanguage = LanguageDictionary.ContainsKey(localizationID)
+                ? GetEffectiveLanguage(localizationID)
+                : DefaultLangKey;
 
-            if (TryGetTranslation(localizationID, theKey, out localizationString)) return true;
+            if (TryGetTranslation(localizationID, theKey, out localizationString, effectiveLanguage)) return true;
 
-            var commonID = GetCommonLocalizationID(localizationID);
-            if (commonID != null && TryGetTranslation(commonID, theKey, out localizationString)) return true;
+            if (!string.Equals(localizationID, CommonLocalizationID, StringComparison.Ordinal) &&
+                TryGetTranslation(CommonLocalizationID, theKey, out localizationString, effectiveLanguage))
+                return true;
 
             localizationString = null;
             return false;
-        }
-
-        /// <summary>Id of the shared translations of <paramref name="localizationID" />, or null when none applies.</summary>
-        internal static string? GetCommonLocalizationID(string localizationID)
-        {
-            if (string.IsNullOrEmpty(localizationID) ||
-                localizationID.EndsWith(CommonSuffix, StringComparison.Ordinal))
-                return null;
-
-            return localizationID + CommonSuffix;
         }
 
         /// <summary>
         ///     Looks one key up in the selected language and then in <see cref="DefaultLangKey" /> of one localization,
         ///     ignoring missing and empty translations. Does not descend into the common localization itself.
         /// </summary>
-        private static bool TryGetTranslation(string localizationID, string key, out string? translation)
+        private static bool TryGetTranslation(string localizationID, string key, out string? translation,
+            string? effectiveLanguage = null)
         {
             translation = null;
             if (!LanguageDictionary.TryGetValue(localizationID, out var localizationContents)) return false;
 
-            if (localizationContents.TryGetValue(GetEffectiveLanguage(localizationID), out var contents) &&
+            if (localizationContents.TryGetValue(effectiveLanguage ?? GetEffectiveLanguage(localizationID),
+                    out var contents) &&
                 contents.TryGetValue(key, out var value) && !string.IsNullOrEmpty(value))
             {
                 translation = value;
@@ -314,6 +318,7 @@ namespace io.github.ykysnk.Localization.Editor
 
         internal static void SelectLanguageGUI(string localizationID)
         {
+            EnsureLoaded();
             var keyList = _languageKeyList[localizationID];
             var keyNames = _languageKeyNames[localizationID];
 
@@ -334,61 +339,6 @@ namespace io.github.ykysnk.Localization.Editor
 
         internal static void SelectLanguageElement(string localizationID, VisualElement element, int spaceHeight = 8)
         {
-            if (!TryGetLanguageLists(localizationID, out var languageIds, out var displayNames))
-            {
-                // The first inspector after a domain reload is built before the delayed load has run. Load now, because
-                // this method creates the popup only once, while the tree is built.
-                EnsureLoaded();
-
-                if (!TryGetLanguageLists(localizationID, out languageIds, out displayNames))
-                {
-                    // Still nothing for this id; retry after the next editor tick.
-                    ScheduleLoad();
-                    return;
-                }
-            }
-
-            var selectedSetting = LanguageDictionary.ContainsKey(localizationID)
-                ? GetSelectedLanguage(localizationID)
-                : AutoLanguage;
-
-            var selectedIndex = selectedSetting == AutoLanguage
-                ? 0
-                : Array.IndexOf(languageIds, selectedSetting) + 1;
-
-            if (selectedSetting != AutoLanguage && selectedIndex == 0)
-            {
-                // The pref points at a language that was renamed or removed. Reload once (the asset may be new),
-                // then fall back to auto and repair the pref without firing a change event.
-                Load();
-                if (!TryGetLanguageLists(localizationID, out languageIds, out displayNames)) return;
-
-                selectedIndex = Array.IndexOf(languageIds, selectedSetting) + 1;
-                if (selectedIndex == 0)
-                    EditorPrefs.SetString($"{localizationID}_Language", AutoLanguage);
-            }
-
-            // The popup carries indices instead of names, so two languages with the same display name stay distinct
-            // and the formatter callbacks stay free of side effects. Index 0 is the auto option.
-            var choices = Enumerable.Range(0, languageIds.Length + 1).ToList();
-
-            string NameAt(int index) => index == 0
-                ? S(localizationID, LanguageAutoLabelKey)
-                : displayNames[index - 1];
-
-            var languagePopup = new PopupField<int>(S(localizationID, LanguageLabelKey), choices, selectedIndex,
-                NameAt, NameAt)
-            {
-                tooltip = S(localizationID, LanguageLabelKey + TooltipExt)
-            };
-
-            languagePopup.RegisterValueChangedCallback(evt =>
-            {
-                if (evt.newValue < 0 || evt.newValue > languageIds.Length) return;
-                SetSelectedLanguage(localizationID,
-                    evt.newValue == 0 ? AutoLanguage : languageIds[evt.newValue - 1]);
-            });
-
             var space = new VisualElement
             {
                 style =
@@ -398,31 +348,7 @@ namespace io.github.ykysnk.Localization.Editor
             };
 
             element.Add(space);
-            element.Add(languagePopup);
-
-            var registration = UpdateHelper.Register(localizationID, LanguageLabelKey, (label, tooltip) =>
-            {
-                languagePopup.label = label;
-                languagePopup.tooltip = tooltip;
-            }, languagePopup);
-
-            // The auto entry is shown in the selected language of the popup as well, so rewrite its text when the
-            // language changes or the assets are reloaded.
-            var autoRegistration = UpdateHelper.Register(localizationID, LanguageAutoLabelKey, (_, _) =>
-            {
-                var setting = GetSelectedLanguage(localizationID);
-                var index = setting == AutoLanguage ? 0 : Array.IndexOf(languageIds, setting) + 1;
-                if (index < 0) index = 0;
-                languagePopup.SetValueWithoutNotify(index);
-            }, languagePopup);
-
-            // Without this the helper stays in UpdateHelper's static list (and keeps the popup and its window alive)
-            // for every inspector that was ever built.
-            languagePopup.RegisterCallback<DetachFromPanelEvent>(_ =>
-            {
-                registration.Dispose();
-                autoRegistration.Dispose();
-            });
+            element.Add(new LanguagePicker(localizationID));
         }
 
         internal static bool TryGetLanguageLists(string localizationID, out string[] languageIds,
@@ -552,6 +478,7 @@ namespace io.github.ykysnk.Localization.Editor
         [MenuItem("Tools/Localization/Reload Localizations", false, 1000)]
         private static void Load()
         {
+            _isDelayLoaded = true;
             if (_reloadQueued)
             {
                 EditorApplication.update -= WaitForReload;
