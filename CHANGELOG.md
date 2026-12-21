@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.2.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.2.0..1.2.1) - 2026-12-21
+
+### 🐛 Bug Fixes
+
+- *(editor)* Accept UTF-8 BOM when importing translations - ([44d1c0c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/44d1c0ccce363a910b2ce12a97c6decc08882155))
+- *(editor)* Correct common fallback and language picker loading - ([9a2814a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/9a2814aa49886d30c6ea5140728982d9a6799894))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.2.1 - ([7397712](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/7397712cb6eb25b54744855d69a74f674f5e982e))
+
+### Action
+
+- Update `CHANGELOG.md` - ([2192e77](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/2192e77edcddbcbcdb4e447123114cebcb17ee56))
+
+
 ## [1.2.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.1.0..1.2.0) - 2026-12-20
 
 ### ⛰️  Features
