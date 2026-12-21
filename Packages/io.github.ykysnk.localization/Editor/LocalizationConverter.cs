@@ -185,6 +185,7 @@ namespace io.github.ykysnk.Localization.Editor
 
         private static List<KeyValuePair<string, string>> ParseJson(string text)
         {
+            if (text.Length > 0 && text[0] == '\uFEFF') text = text.Substring(1);
             var index = 0;
             var result = new List<KeyValuePair<string, string>>();
 
@@ -278,6 +279,7 @@ namespace io.github.ykysnk.Localization.Editor
 
         private static List<KeyValuePair<string, string>> ParsePo(string text)
         {
+            if (text.Length > 0 && text[0] == '\uFEFF') text = text.Substring(1);
             var result = new List<KeyValuePair<string, string>>();
             var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
 
