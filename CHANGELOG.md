@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.3.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.2.1..1.3.0) - 2026-12-21
+
+### ⛰️  Features
+
+- *(editor)* Add option to disable auto language entry in pickers - ([7bbd88b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/7bbd88be2116b0d598925bf22b30e634e5300ca0))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.3.0 - ([cf5d15b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/cf5d15b21e355ba5efac8c4b757baabfa5940b04))
+- Update Unity MCP scripting define version - ([b256635](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/b25663565c4c12f1c3c2815494b31a30950f5753))
+
+### Action
+
+- Update `CHANGELOG.md` - ([da9413e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/commit/da9413e695f1232d0ba5cddcb74324df7cb761b5))
+
+
 ## [1.2.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.Localization/compare/1.2.0..1.2.1) - 2026-12-21
 
 ### 🐛 Bug Fixes
