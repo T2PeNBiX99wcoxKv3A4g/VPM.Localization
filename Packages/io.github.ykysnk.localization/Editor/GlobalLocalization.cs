@@ -316,28 +316,45 @@ namespace io.github.ykysnk.Localization.Editor
             return content;
         }
 
-        internal static void SelectLanguageGUI(string localizationID)
+        internal static void SelectLanguageGUI(string localizationID, bool autoLanguage = true)
         {
             EnsureLoaded();
             var keyList = _languageKeyList[localizationID];
             var keyNames = _languageKeyNames[localizationID];
 
             var selected = GetSelectedLanguage(localizationID);
-            var index = selected == AutoLanguage ? 0 : Array.IndexOf(keyList, selected) + 1;
-            if (index < 0) index = 0;
+            int index;
+            string[] names;
+            if (autoLanguage)
+            {
+                index = selected == AutoLanguage ? 0 : Array.IndexOf(keyList, selected) + 1;
+                if (index < 0) index = 0;
 
-            var names = new string[keyNames.Length + 1];
-            names[0] = S(localizationID, LanguageAutoLabelKey);
-            Array.Copy(keyNames, 0, names, 1, keyNames.Length);
+                names = new string[keyNames.Length + 1];
+                names[0] = S(localizationID, LanguageAutoLabelKey);
+                Array.Copy(keyNames, 0, names, 1, keyNames.Length);
+            }
+            else
+            {
+                // No Auto entry: show the language currently in effect, and repair a selection that was removed to
+                // the default language.
+                var shown = selected == AutoLanguage ? GetEffectiveLanguage(localizationID) : selected;
+                index = Array.IndexOf(keyList, shown);
+                if (index < 0) index = GetDefaultLanguageIndex(keyList);
+                names = keyNames;
+            }
 
             EditorGUI.BeginChangeCheck();
             var newIndex = EditorGUILayout.Popup(G(localizationID, LanguageLabelKey, null, LanguageLabelKey + TooltipExt),
                 index, names);
             if (EditorGUI.EndChangeCheck())
-                SetSelectedLanguage(localizationID, newIndex == 0 ? AutoLanguage : keyList[newIndex - 1]);
+                SetSelectedLanguage(localizationID, autoLanguage
+                    ? newIndex == 0 ? AutoLanguage : keyList[newIndex - 1]
+                    : keyList[newIndex]);
         }
 
-        internal static void SelectLanguageElement(string localizationID, VisualElement element, int spaceHeight = 8)
+        internal static void SelectLanguageElement(string localizationID, VisualElement element, int spaceHeight = 8,
+            bool autoLanguage = true)
         {
             var space = new VisualElement
             {
@@ -348,7 +365,16 @@ namespace io.github.ykysnk.Localization.Editor
             };
 
             element.Add(space);
-            element.Add(new LanguagePicker(localizationID));
+            element.Add(new LanguagePicker(localizationID, autoLanguage));
+        }
+
+        /// <summary>Index of <see cref="DefaultLangKey" />, or 0 when it is not one of the languages.</summary>
+        internal static int GetDefaultLanguageIndex(string[] languages)
+        {
+            for (var i = 0; i < languages.Length; i++)
+                if (string.Equals(languages[i], DefaultLangKey, StringComparison.OrdinalIgnoreCase))
+                    return i;
+            return 0;
         }
 
         internal static bool TryGetLanguageLists(string localizationID, out string[] languageIds,

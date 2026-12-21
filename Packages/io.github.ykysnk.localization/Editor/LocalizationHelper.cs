@@ -116,7 +116,12 @@ namespace io.github.ykysnk.Localization.Editor
         public void SetLanguage(string language) => SelectedLanguage = language;
 
         /// <summary>A ready-made UI Toolkit language picker for this localization.</summary>
-        public LanguagePicker CreateLanguagePicker() => new(_localizationID);
+        /// <param name="autoLanguage">
+        ///     Whether the picker starts with the <strong>Auto</strong> entry. Defaults to <c>true</c>; pass <c>false</c>
+        ///     to list only the localization's languages.
+        /// </param>
+        public LanguagePicker CreateLanguagePicker(bool autoLanguage = true) =>
+            new(_localizationID, autoLanguage);
 
         /// <summary>Helper declared by <paramref name="assembly" />'s <see cref="LocalizationPackageAttribute" />.</summary>
         public static LocalizationHelper For(Assembly assembly)
@@ -145,7 +150,12 @@ namespace io.github.ykysnk.Localization.Editor
         }
 
         /// <summary>Draws the IMGUI language picker (an <c>EditorGUILayout.Popup</c>) for this localization.</summary>
-        public void SelectLanguageGUI() => GlobalLocalization.SelectLanguageGUI(_localizationID);
+        /// <param name="autoLanguage">
+        ///     Whether the picker includes the <strong>Auto</strong> entry. Defaults to <c>true</c>; pass <c>false</c> to
+        ///     list only the localization's languages.
+        /// </param>
+        public void SelectLanguageGUI(bool autoLanguage = true) =>
+            GlobalLocalization.SelectLanguageGUI(_localizationID, autoLanguage);
 
         /// <summary>
         ///     Appends a UI Toolkit language picker to <paramref name="element" />. Prefer
@@ -153,8 +163,12 @@ namespace io.github.ykysnk.Localization.Editor
         /// </summary>
         /// <param name="element">Container the picker is added to.</param>
         /// <param name="spaceHeight">Height of the gap inserted before the picker.</param>
-        public void SelectLanguageElement(VisualElement element, int spaceHeight = 8) =>
-            GlobalLocalization.SelectLanguageElement(_localizationID, element, spaceHeight);
+        /// <param name="autoLanguage">
+        ///     Whether the picker includes the <strong>Auto</strong> entry. Defaults to <c>true</c>; pass <c>false</c> to
+        ///     list only the localization's languages.
+        /// </param>
+        public void SelectLanguageElement(VisualElement element, int spaceHeight = 8, bool autoLanguage = true) =>
+            GlobalLocalization.SelectLanguageElement(_localizationID, element, spaceHeight, autoLanguage);
 
         /// <summary>
         ///     Calls <paramref name="callback" /> now and again whenever the language changes or the assets are
@@ -259,8 +273,13 @@ namespace io.github.ykysnk.Localization.Editor
         /// <param name="elem">Root of the tree to localize.</param>
         /// <param name="addLanguagePopup">Also append the language picker to <paramref name="elem" />.</param>
         /// <param name="spaceHeight">Height of the gap before the appended picker.</param>
+        /// <param name="autoLanguage">
+        ///     Whether the appended picker includes the <strong>Auto</strong> entry. Defaults to <c>true</c>; pass
+        ///     <c>false</c> to list only the localization's languages.
+        /// </param>
         // Refs: nadena.dev.modular_avatar.core.editor.UIElementLocalizer
-        public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8)
+        public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8,
+            bool autoLanguage = true)
         {
             // The language assets are loaded on a delay as well; a tree built before that would show the raw keys.
             GlobalLocalization.EnsureLoaded();
@@ -272,7 +291,7 @@ namespace io.github.ykysnk.Localization.Editor
             elem.schedule.Execute(() => LocalizeTree(elem, false));
 
             if (!addLanguagePopup) return;
-            SelectLanguageElement(elem, spaceHeight);
+            SelectLanguageElement(elem, spaceHeight, autoLanguage);
         }
 
         private void LocalizeTree(VisualElement elem, bool register)

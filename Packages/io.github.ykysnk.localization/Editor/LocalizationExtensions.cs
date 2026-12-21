@@ -64,10 +64,15 @@ namespace io.github.ykysnk.Localization.Editor
         /// <param name="element">Root of the tree to localize.</param>
         /// <param name="addLanguagePopup">Also append the language picker to <paramref name="element" />.</param>
         /// <param name="spaceHeight">Height of the gap before the appended picker.</param>
+        /// <param name="autoLanguage">
+        ///     Whether the appended picker includes the <strong>Auto</strong> entry. Defaults to <c>true</c>; pass
+        ///     <c>false</c> to list only the localization's languages.
+        /// </param>
         [MethodImpl(MethodImplOptions.NoInlining)]
         public static void UILocalize(this VisualElement element, bool addLanguagePopup = true,
-            int spaceHeight = 8) =>
-            LocalizationHelper.For(Assembly.GetCallingAssembly()).UILocalize(element, addLanguagePopup, spaceHeight);
+            int spaceHeight = 8, bool autoLanguage = true) =>
+            LocalizationHelper.For(Assembly.GetCallingAssembly())
+                .UILocalize(element, addLanguagePopup, spaceHeight, autoLanguage);
 
         /// <summary>
         ///     Registers <paramref name="callback" /> for the key derived from <paramref name="property" />. Dispose the

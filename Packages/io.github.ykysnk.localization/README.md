@@ -57,7 +57,9 @@ translates its own strings into the editor language.
 The language picker starts with **Auto** (`label.language_auto`), which is also the default when no language has
 been saved: it matches the system UI language and script/region against the available assets and falls back to
 `en-US` (or the first language). `LocalizationHelper.SelectedLanguage` stores `LocalizationHelper.AutoLanguage`
-(`"auto"`) for it, while `EffectiveLanguage` returns the resolved language id.
+(`"auto"`) for it, while `EffectiveLanguage` returns the resolved language id. Every picker API accepts an optional
+`autoLanguage` bool (default `true`); pass `false` to omit the Auto entry, list only the package's languages and show
+the language currently in effect for a stored Auto selection.
 
 ## What is in the package
 
